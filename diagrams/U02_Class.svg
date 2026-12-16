@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="730" viewBox="0 0 970 730">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 L2 4 Z" fill="context-stroke"/></marker></defs>
+<rect width="970" height="730" fill="white"/>
+<rect x="22" y="35" width="220" height="136" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="22" y="35" width="220" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="132.0" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Account</text>
+<text x="32" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id: UUID</text>
+<text x="32" y="104" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">verified: Boolean</text>
+<text x="32" y="124" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">roles: Role[]</text>
+<polyline points="22,132 242,132" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="32" y="152" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">verify(assertion): Session</text>
+<rect x="335" y="35" width="267" height="156" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="335" y="35" width="267" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468.5" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Listing</text>
+<text x="345" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, ownerId: UUID</text>
+<text x="345" y="104" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">pricePaise, condition: Integer</text>
+<text x="345" y="124" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">status: ListingState</text>
+<text x="345" y="144" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">book: BookDetails</text>
+<polyline points="335,152 602,152" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="345" y="172" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">submit() / edit() / withdraw()</text>
+<rect x="714" y="35" width="232" height="136" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="714" y="35" width="232" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="830.0" y="57" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">ModerationCase</text>
+<text x="724" y="84" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, listingId: UUID</text>
+<text x="724" y="104" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">reviewerId: UUID</text>
+<text x="724" y="124" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">reason: ReasonCode</text>
+<polyline points="714,132 946,132" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="724" y="152" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">decide(action, reason)</text>
+<rect x="335" y="282" width="267" height="156" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="335" y="282" width="267" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468.5" y="304" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Reservation</text>
+<text x="345" y="331" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, buyerId, listingId: UUID</text>
+<text x="345" y="351" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">plan: HandoverPlan</text>
+<text x="345" y="371" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">confirmers: AccountId[]</text>
+<polyline points="335,379 602,379" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="345" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">reserve() / plan() / cancel()</text>
+<text x="345" y="419" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">confirm(participantId)</text>
+<rect x="22" y="282" width="220" height="136" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="22" y="282" width="220" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="132.0" y="304" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Enquiry</text>
+<text x="32" y="331" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, listingId: UUID</text>
+<text x="32" y="351" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">buyerId, sellerId: UUID</text>
+<text x="32" y="371" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">topic, response: Enum</text>
+<polyline points="22,379 242,379" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="32" y="399" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">send() / respond()</text>
+<rect x="714" y="282" width="232" height="116" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="714" y="282" width="232" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="830.0" y="304" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">BookDetails</text>
+<text x="724" y="331" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">title, author, edition: Text</text>
+<text x="724" y="351" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">isbn: Optional&lt;Text&gt;</text>
+<polyline points="714,359 946,359" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="724" y="379" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">validate()</text>
+<rect x="335" y="540" width="267" height="116" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="335" y="540" width="267" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468.5" y="562" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Sale</text>
+<text x="345" y="589" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, reservationId: UUID</text>
+<text x="345" y="609" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">completedAt: Instant</text>
+<polyline points="335,617 602,617" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="345" y="637" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">record(reservationId)</text>
+<rect x="714" y="540" width="232" height="116" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<rect x="714" y="540" width="232" height="31" rx="0" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="830.0" y="562" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">AuditEvent</text>
+<text x="724" y="589" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">id, entityId: UUID</text>
+<text x="724" y="609" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">action, timestamp</text>
+<polyline points="714,617 946,617" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="724" y="637" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">append()</text>
+<polyline points="242,102 335,102" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="253" y="87" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">1</text>
+<text x="324" y="87" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#233B50">0..*</text>
+<polyline points="602,86 714,86" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="613" y="71" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">1</text>
+<text x="703" y="71" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#233B50">0..*</text>
+<polyline points="459,191 459,282" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="472" y="209" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">1</text>
+<text x="472" y="273" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">0..*</text>
+<polyline points="459,438 459,540" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="472" y="456" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">1</text>
+<text x="472" y="531" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#233B50">0..1</text>
+<polyline points="242,312 282,312 282,232 384,232 384,191" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="258" y="302" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#233B50">0..*</text>
+<text x="397" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#233B50">1</text>
+<polyline points="132,171 132,282" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="147" y="232" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#233B50">1</text>
+<text x="153" y="265" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#233B50">0..*</text>
+<polyline points="602,170 663,170 663,322 714,322" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polygon points="615,164 628,170 615,176 602,170" fill="#233B50" stroke="#496171" stroke-width="1.5"/>
+<text x="641" y="157" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">1</text>
+<text x="700" y="309" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">1</text>
+<polyline points="834,171 960,171 960,580 946,580" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="925" y="210" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">1</text>
+<text x="915" y="566" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">0..*</text>
+<text x="485" y="714" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">BookDetails belongs to one Listing. Historical cases and sales remain individually addressable.</text>
+</svg>

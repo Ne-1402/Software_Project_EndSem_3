@@ -1,0 +1,3 @@
+ID,Provenance,Rule / case,Severity,Detection stage,Status,Pre-fix evidence,Retest,Notes
+SD-01,Seeded defect,BR-01 / P06,Major,Pre-release mutation demo,Removed in demonstrated fixed variant,seeded_pre_fix:P06 FAIL,unseeded_post_fix:P06 PASS,Intentional > to >= mutation of the upper price guard
+IE-01,Illustrative escape,BR-09 / WEB-07,Major,Illustrated pilot day 12,Illustrative open,None,None,"Hypothetical private enquiry disclosure, no execution"

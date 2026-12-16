@@ -1,0 +1,102 @@
+"""Cases prescribed from business rules, including separately identified product checks."""
+PRICE = [
+ ('P01','0.99','below',None,'PD-4','Lower − one paise'),
+ ('P02','1.00','ok',100,'PD-5','Lower bound'),
+ ('P03','1.01','ok',101,'PD-5','Lower + one paise'),
+ ('P04','650.50','ok',65050,'PD-5','Nominal'),
+ ('P05','4999.99','ok',499999,'PD-5','Upper − one paise'),
+ ('P06','5000.00','ok',500000,'PD-5','Upper bound'),
+ ('P07','5000.01','above',None,'PD-6','Upper + one paise'),
+ ('P08','ten','malformed',None,'PD-2','Text input'),
+ ('P09',None,'missing',None,'PD-1','Absent'),
+ ('P10','10.001','precision',None,'PD-3','Excess precision'),
+ ('P11','-25','below',None,'PD-4','Negative'),
+ ('P12','10.9','ok',1090,'PD-5','Single decimal'),
+ ('P13',True,'malformed',None,'PD-2','Unexpected type'),
+ ('P14','','missing',None,'PD-1','Empty'),
+ ('P15','1e2','malformed',None,'PD-2','Exponent notation'),
+]
+CONDITION = [
+ ('C01',0,False,'Below minimum'),('C02',1,True,'Minimum'),('C03',2,True,'Minimum + 1'),
+ ('C04',3,True,'Nominal'),('C05',4,True,'Maximum − 1'),('C06',5,True,'Maximum'),
+ ('C07',6,False,'Above maximum'),('C08',2.5,False,'Fractional'),
+ ('C09',None,False,'Absent'),('C10','3',False,'String instead of integer'),
+]
+# Authorized, PendingReview, prohibited, action, reason
+MODERATION = [
+ ('M01',[False,True,False,'approve',None],'forbidden','MD-1'),
+ ('M02',[True,False,False,'approve',None],'wrong_state','MD-2'),
+ ('M03',[True,True,True,'escalate',None],'invalid_action','MD-3'),
+ ('M04',[True,True,True,'approve',None],'prohibited','MD-4'),
+ ('M05',[True,True,False,'approve',None],'approve','MD-5'),
+ ('M06',[True,True,False,'reject',None],'reason_required','MD-6'),
+ ('M07',[True,True,False,'reject','Not an eligible edition'],'reject','MD-7'),
+ ('M08',[True,True,True,'reject','Counterfeit'],'reject','MD-7'),
+ ('M09',[True,True,True,'reject','   '],'reason_required','MD-6'),
+ ('M10',[True,True,False,'reject','   '],'reason_required','MD-6'),
+]
+PRICE_DECISIONS = [
+ ('PD-1','N','–','–','–','–','Reject missing','P09, P14'),
+ ('PD-2','Y','N','–','–','–','Reject malformed','P08, P13, P15'),
+ ('PD-3','Y','Y','N','–','–','Reject precision','P10'),
+ ('PD-4','Y','Y','Y','Y','N','Reject below minimum','P01, P11'),
+ ('PD-5','Y','Y','Y','N','N','Accept and convert to paise','P02–P06, P12'),
+ ('PD-6','Y','Y','Y','N','Y','Reject above maximum','P07'),
+]
+MOD_DECISIONS = [
+ ('MD-1','N','–','–','–','–','Deny','M01'),
+ ('MD-2','Y','N','–','–','–','Wrong state','M02'),
+ ('MD-3','Y','Y','Invalid','–','–','Invalid action','M03'),
+ ('MD-4','Y','Y','Approve','Y','–','Block prohibited approval','M04'),
+ ('MD-5','Y','Y','Approve','N','–','Publish and audit','M05'),
+ ('MD-6','Y','Y','Reject','–','N','Require reason','M06, M09, M10'),
+ ('MD-7','Y','Y','Reject','–','Y','Reject and retain reason','M07, M08'),
+]
+BOOK = {'title':'Calculus','author':'Sample Author','edition':'3','isbn':'0123456789'}
+TEXT = [('TX-01',BOOK,True,'All required fields and optional ISBN'),
+        ('TX-02',dict(BOOK,title='   '),False,'Trimmed title missing'),
+        ('TX-03',dict(BOOK,edition='e'*41),False,'Edition too long'),
+        ('TX-04',dict(BOOK,isbn='ABC'),False,'Malformed ISBN')]
+# Initial fixture mode, actions, expected results, final listing state, intent
+SCENARIOS = [
+ ('SC-01','draft',[['submit','guest',BOOK,'20',3]],['forbidden'],'Draft','Unverified caller denied'),
+ ('SC-02','draft',[['submit','seller',BOOK,'0.99',3],['submit','seller',BOOK,'20',3]],
+  ['invalid_fields','submitted'],'PendingReview','Validate then submit'),
+ ('SC-03','pending',[['moderate','mod',True,True,'reject','Counterfeit'],['edit','seller'],
+                    ['submit','seller',BOOK,'20',3]],['reject','edited','submitted'],'PendingReview','Reason recorded and rejected listing resubmitted'),
+ ('SC-04','pending',[['edit','seller'],['withdraw','buyer']],['wrong_state','forbidden'],'PendingReview','Pending edit and outsider withdrawal denied'),
+ ('SC-05','active',[['edit','buyer'],['edit','seller'],['submit','seller',BOOK,'20',3]],
+  ['forbidden','edited','submitted'],'PendingReview','Active editing hides listing and requires another review'),
+ ('SC-06','active',[['reserve','buyer'],['reserve','other']],['reserved','conflict'],'Reserved','Sequential duplicate reservation control'),
+ ('SC-07','active',[['reserve','seller'],['reserve','guest']],['forbidden','forbidden'],'Active','Owner and guest cannot reserve'),
+ ('SC-08','pending',[['reserve','buyer']],['conflict'],'PendingReview','Unpublished listing cannot be reserved'),
+ ('SC-09','reserved',[['cancel','other'],['cancel','buyer'],['reserve','other']],
+  ['forbidden','canceled','reserved'],'Reserved','Only participants can cancel and free the listing'),
+ ('SC-10','planned',[['confirm','buyer',10],['cancel','seller'],['reserve','other'],['confirm','other',10]],
+  ['waiting','canceled','reserved','not_ready'],'Reserved','Cancel after first confirmation and clear old plan and confirmations'),
+ ('SC-11','planned',[['confirm','guest',10],['confirm','other',10],['confirm','buyer',9],['confirm','buyer',10],
+                     ['confirm','buyer',10],['confirm','seller',10],['confirm','seller',11]],
+  ['forbidden','forbidden','not_ready','waiting','duplicate','complete','duplicate'],'Sold','Time gate, two distinct confirmations and replay'),
+ ('SC-12','reserved',[['withdraw','seller'],['edit','seller'],['cancel','buyer'],['withdraw','seller'],['reserve','other']],
+  ['wrong_state','wrong_state','canceled','withdrawn','conflict'],'Withdrawn','Reserved edit and withdrawal denied and Withdrawn remains terminal'),
+ ('SC-13','reserved',[['confirm','buyer',10]],['not_ready'],'Reserved','Accepted plan is required'),
+ ('SC-14','planned',[['confirm','seller',10],['confirm','buyer',10],['cancel','seller']],
+  ['waiting','complete','wrong_state'],'Sold','Seller can confirm first and completed exchange cannot be canceled'),
+ ('SC-15','pending',[['moderate','mod',True,True,'approve'],['moderate','mod',True,True,'reject','Counterfeit']],
+  ['prohibited','reject'],'Rejected','Prohibited approval fails before reasoned rejection'),
+ ('SC-16','pending',[['withdraw','seller']],['withdrawn'],'Withdrawn','Pending listing can be withdrawn by owner'),
+]
+PRODUCT = [
+ ('WEB-01','FR-01','In staging use valid, missing and expired campus assertions. Inspect the server session.','Only a valid assertion creates member access.','Planned'),
+ ('WEB-02','FR-02','Submit a valid form followed by a missing title and invalid price on fresh drafts.','Valid input creates one pending entry. Invalid input preserves draft with field-specific errors.','Planned'),
+ ('WEB-03','FR-03','Seed same-title books in Active and Reserved. Filter title, ISBN, price and condition and advance page.','Only matching Active books display in stable ID order. Malformed bounds return validation error.','Planned'),
+ ('WEB-04','FR-04','Replay MD-1–MD-7 through the moderator interface and query persisted queue/audit.','Only successful decisions update status. Every rejection includes reason.','Planned'),
+ ('WEB-05','FR-05','Reject a listing, edit and resubmit as owner. Try edit as another verified student.','Original ID persists and outsider denied. Pending remains hidden.','Planned'),
+ ('WEB-06','FR-06','Send two simultaneous reserve API requests from different verified non-owners.','One succeeds, one conflicts and storage has one live reservation.','Planned'),
+ ('WEB-07','FR-07','Send condition enquiry and fixed reply. Check views and API as seller, buyer, unrelated account and reviewer.','Only participants and authorized reviewer can access fixed content. No personal contact in public payload.','Planned'),
+ ('WEB-08','FR-08','Propose a valid location/time, try unapproved venue and past time, accept and cancel as participant.','Valid plan becomes private and accepted. Invalid plans rejected. Cancellation releases listing and resets confirmations.','Planned'),
+ ('WEB-09','FR-09','Attempt early confirmation, submit both eligible confirmations and replay. Query persisted exchange.','Only two valid distinct confirmations produce exactly one exchange.','Planned'),
+ ('WEB-10','FR-10','Seed republish and completion replays, excluded test records and events across both semester boundaries.','Half-open interval counts distinct eligible first publishes and exchanges. Outsiders denied.','Planned'),
+ ('DEF-11','FR-11','Send two ordered messages and retry first idempotency key. Request conversation as outsider.','Exactly two ordered messages to participants only.','Deferred'),
+ ('DEF-12','FR-12','Use provider sandbox to send success, failure and duplicate events across two reservations.','Payment records show correct outcomes and deduplication independently of exchange state.','Deferred'),
+]

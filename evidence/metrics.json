@@ -1,0 +1,23 @@
+{
+  "executed_local_cases": 55,
+  "reference_passes": 55,
+  "pre_fix_failures": [
+    "P06"
+  ],
+  "confirmed_observed_real_defects": 0,
+  "real_defect_rows": [],
+  "size_source": "reference_implementation/rules.py",
+  "size_method": "physical nonblank lines not beginning with # after left trim (including docstrings and imports)",
+  "counted_lines": 130,
+  "kloc": 0.13,
+  "observed_real_defects_per_kloc": 0.0,
+  "seeded_variant_defects_per_kloc": 7.692307692307692,
+  "empirical_dre_percent": null,
+  "illustrative_dre_percent": 50.0,
+  "illustrative_dre_source_rows": [
+    "SD-01",
+    "IE-01"
+  ],
+  "illustrative_window": "Removed by release boundary plus illustrated escapes through pilot day 30",
+  "production_observation": "None"
+}

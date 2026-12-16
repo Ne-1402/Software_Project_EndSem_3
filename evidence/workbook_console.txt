@@ -1,0 +1,38 @@
+Inspect result written to file: /Users/arneshmunj/Documents/Sem3_endSem/Software/ThriftKart_Submission/04_Estimation_and_Schedule.xlsx.inspect.ndjson
+{
+  "verified_summary": [
+    24.5,
+    147,
+    2.45,
+    86,
+    12,
+    12,
+    15,
+    125,
+    49,
+    174,
+    29,
+    28,
+    31,
+    "Week 7, Day 1",
+    25000,
+    125000
+  ],
+  "changed_input_hours": 153,
+  "preview_sheets": [
+    "Summary",
+    "Inputs",
+    "Capacity",
+    "PERT",
+    "WBS",
+    "CPM",
+    "Resources",
+    "Gantt",
+    "Budget",
+    "Schedule inputs",
+    "Daily allocation",
+    "Assumptions",
+    "Traceability",
+    "Risks"
+  ]
+}

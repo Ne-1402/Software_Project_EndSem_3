@@ -1,0 +1,2439 @@
+{
+  "environment": {
+    "python": "3.14.3",
+    "os": "Darwin",
+    "command": "python3 -B scripts/run_tests.py"
+  },
+  "runs": {
+    "seeded_pre_fix": {
+      "exit_code": 1,
+      "cases": [
+        {
+          "id": "P01",
+          "group": "price",
+          "input": "0.99",
+          "expected": [
+            "below",
+            null
+          ],
+          "actual": [
+            "below",
+            null
+          ],
+          "basis": "PD-4 · Lower − one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P02",
+          "group": "price",
+          "input": "1.00",
+          "expected": [
+            "ok",
+            100
+          ],
+          "actual": [
+            "ok",
+            100
+          ],
+          "basis": "PD-5 · Lower bound",
+          "status": "PASS"
+        },
+        {
+          "id": "P03",
+          "group": "price",
+          "input": "1.01",
+          "expected": [
+            "ok",
+            101
+          ],
+          "actual": [
+            "ok",
+            101
+          ],
+          "basis": "PD-5 · Lower + one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P04",
+          "group": "price",
+          "input": "650.50",
+          "expected": [
+            "ok",
+            65050
+          ],
+          "actual": [
+            "ok",
+            65050
+          ],
+          "basis": "PD-5 · Nominal",
+          "status": "PASS"
+        },
+        {
+          "id": "P05",
+          "group": "price",
+          "input": "4999.99",
+          "expected": [
+            "ok",
+            499999
+          ],
+          "actual": [
+            "ok",
+            499999
+          ],
+          "basis": "PD-5 · Upper − one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P06",
+          "group": "price",
+          "input": "5000.00",
+          "expected": [
+            "ok",
+            500000
+          ],
+          "actual": [
+            "above",
+            null
+          ],
+          "basis": "PD-5 · Upper bound",
+          "status": "FAIL"
+        },
+        {
+          "id": "P07",
+          "group": "price",
+          "input": "5000.01",
+          "expected": [
+            "above",
+            null
+          ],
+          "actual": [
+            "above",
+            null
+          ],
+          "basis": "PD-6 · Upper + one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P08",
+          "group": "price",
+          "input": "ten",
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Text input",
+          "status": "PASS"
+        },
+        {
+          "id": "P09",
+          "group": "price",
+          "input": null,
+          "expected": [
+            "missing",
+            null
+          ],
+          "actual": [
+            "missing",
+            null
+          ],
+          "basis": "PD-1 · Absent",
+          "status": "PASS"
+        },
+        {
+          "id": "P10",
+          "group": "price",
+          "input": "10.001",
+          "expected": [
+            "precision",
+            null
+          ],
+          "actual": [
+            "precision",
+            null
+          ],
+          "basis": "PD-3 · Excess precision",
+          "status": "PASS"
+        },
+        {
+          "id": "P11",
+          "group": "price",
+          "input": "-25",
+          "expected": [
+            "below",
+            null
+          ],
+          "actual": [
+            "below",
+            null
+          ],
+          "basis": "PD-4 · Negative",
+          "status": "PASS"
+        },
+        {
+          "id": "P12",
+          "group": "price",
+          "input": "10.9",
+          "expected": [
+            "ok",
+            1090
+          ],
+          "actual": [
+            "ok",
+            1090
+          ],
+          "basis": "PD-5 · Single decimal",
+          "status": "PASS"
+        },
+        {
+          "id": "P13",
+          "group": "price",
+          "input": true,
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Unexpected type",
+          "status": "PASS"
+        },
+        {
+          "id": "P14",
+          "group": "price",
+          "input": "",
+          "expected": [
+            "missing",
+            null
+          ],
+          "actual": [
+            "missing",
+            null
+          ],
+          "basis": "PD-1 · Empty",
+          "status": "PASS"
+        },
+        {
+          "id": "P15",
+          "group": "price",
+          "input": "1e2",
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Exponent notation",
+          "status": "PASS"
+        },
+        {
+          "id": "C01",
+          "group": "condition",
+          "input": 0,
+          "expected": false,
+          "actual": false,
+          "basis": "Below minimum",
+          "status": "PASS"
+        },
+        {
+          "id": "C02",
+          "group": "condition",
+          "input": 1,
+          "expected": true,
+          "actual": true,
+          "basis": "Minimum",
+          "status": "PASS"
+        },
+        {
+          "id": "C03",
+          "group": "condition",
+          "input": 2,
+          "expected": true,
+          "actual": true,
+          "basis": "Minimum + 1",
+          "status": "PASS"
+        },
+        {
+          "id": "C04",
+          "group": "condition",
+          "input": 3,
+          "expected": true,
+          "actual": true,
+          "basis": "Nominal",
+          "status": "PASS"
+        },
+        {
+          "id": "C05",
+          "group": "condition",
+          "input": 4,
+          "expected": true,
+          "actual": true,
+          "basis": "Maximum − 1",
+          "status": "PASS"
+        },
+        {
+          "id": "C06",
+          "group": "condition",
+          "input": 5,
+          "expected": true,
+          "actual": true,
+          "basis": "Maximum",
+          "status": "PASS"
+        },
+        {
+          "id": "C07",
+          "group": "condition",
+          "input": 6,
+          "expected": false,
+          "actual": false,
+          "basis": "Above maximum",
+          "status": "PASS"
+        },
+        {
+          "id": "C08",
+          "group": "condition",
+          "input": 2.5,
+          "expected": false,
+          "actual": false,
+          "basis": "Fractional",
+          "status": "PASS"
+        },
+        {
+          "id": "C09",
+          "group": "condition",
+          "input": null,
+          "expected": false,
+          "actual": false,
+          "basis": "Absent",
+          "status": "PASS"
+        },
+        {
+          "id": "C10",
+          "group": "condition",
+          "input": "3",
+          "expected": false,
+          "actual": false,
+          "basis": "String instead of integer",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-01",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "0123456789"
+          },
+          "expected": true,
+          "actual": true,
+          "basis": "All required fields and optional ISBN",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-02",
+          "group": "fields",
+          "input": {
+            "title": "   ",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "0123456789"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Trimmed title missing",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-03",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "isbn": "0123456789"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Edition too long",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-04",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "ABC"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Malformed ISBN",
+          "status": "PASS"
+        },
+        {
+          "id": "M01",
+          "group": "moderation",
+          "input": [
+            false,
+            true,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "forbidden",
+          "actual": "forbidden",
+          "basis": "MD-1",
+          "status": "PASS"
+        },
+        {
+          "id": "M02",
+          "group": "moderation",
+          "input": [
+            true,
+            false,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "wrong_state",
+          "actual": "wrong_state",
+          "basis": "MD-2",
+          "status": "PASS"
+        },
+        {
+          "id": "M03",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "escalate",
+            null
+          ],
+          "expected": "invalid_action",
+          "actual": "invalid_action",
+          "basis": "MD-3",
+          "status": "PASS"
+        },
+        {
+          "id": "M04",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "approve",
+            null
+          ],
+          "expected": "prohibited",
+          "actual": "prohibited",
+          "basis": "MD-4",
+          "status": "PASS"
+        },
+        {
+          "id": "M05",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "approve",
+          "actual": "approve",
+          "basis": "MD-5",
+          "status": "PASS"
+        },
+        {
+          "id": "M06",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            null
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "M07",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            "Not an eligible edition"
+          ],
+          "expected": "reject",
+          "actual": "reject",
+          "basis": "MD-7",
+          "status": "PASS"
+        },
+        {
+          "id": "M08",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "reject",
+            "Counterfeit"
+          ],
+          "expected": "reject",
+          "actual": "reject",
+          "basis": "MD-7",
+          "status": "PASS"
+        },
+        {
+          "id": "M09",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "reject",
+            "   "
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "M10",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            "   "
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-01",
+          "group": "scenario",
+          "input": {
+            "fixture": "draft",
+            "steps": [
+              [
+                "submit",
+                "guest",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden"
+            ],
+            "Draft"
+          ],
+          "actual": [
+            [
+              "forbidden"
+            ],
+            "Draft"
+          ],
+          "basis": "Unverified caller denied",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-02",
+          "group": "scenario",
+          "input": {
+            "fixture": "draft",
+            "steps": [
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "0.99",
+                3
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "invalid_fields",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "invalid_fields",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Validate then submit",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-03",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "reject",
+                "Counterfeit"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "reject",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "actual": [
+            [
+              "reject",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "basis": "Reason recorded and rejected listing resubmitted",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-04",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "withdraw",
+                "buyer"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "wrong_state",
+              "forbidden"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "wrong_state",
+              "forbidden"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Pending edit and outsider withdrawal denied",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-05",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "edit",
+                "buyer"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Active editing hides listing and requires another review",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-06",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "reserve",
+                "buyer"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "reserved",
+              "conflict"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "reserved",
+              "conflict"
+            ],
+            "Reserved"
+          ],
+          "basis": "Sequential duplicate reservation control",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-07",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "reserve",
+                "seller"
+              ],
+              [
+                "reserve",
+                "guest"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "forbidden"
+            ],
+            "Active"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "forbidden"
+            ],
+            "Active"
+          ],
+          "basis": "Owner and guest cannot reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-08",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "reserve",
+                "buyer"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "conflict"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "conflict"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Unpublished listing cannot be reserved",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-09",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "cancel",
+                "other"
+              ],
+              [
+                "cancel",
+                "buyer"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "canceled",
+              "reserved"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "canceled",
+              "reserved"
+            ],
+            "Reserved"
+          ],
+          "basis": "Only participants can cancel and free the listing",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-10",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "cancel",
+                "seller"
+              ],
+              [
+                "reserve",
+                "other"
+              ],
+              [
+                "confirm",
+                "other",
+                10
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "waiting",
+              "canceled",
+              "reserved",
+              "not_ready"
+            ],
+            "Reserved",
+            [
+              null,
+              [],
+              2
+            ]
+          ],
+          "actual": [
+            [
+              "waiting",
+              "canceled",
+              "reserved",
+              "not_ready"
+            ],
+            "Reserved",
+            [
+              null,
+              [],
+              2
+            ]
+          ],
+          "basis": "Cancel after first confirmation and clear old plan and confirmations",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-11",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "guest",
+                10
+              ],
+              [
+                "confirm",
+                "other",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                9
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "confirm",
+                "seller",
+                10
+              ],
+              [
+                "confirm",
+                "seller",
+                11
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "forbidden",
+              "not_ready",
+              "waiting",
+              "duplicate",
+              "complete",
+              "duplicate"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "forbidden",
+              "not_ready",
+              "waiting",
+              "duplicate",
+              "complete",
+              "duplicate"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "basis": "Time gate, two distinct confirmations and replay",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-12",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "withdraw",
+                "seller"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "cancel",
+                "buyer"
+              ],
+              [
+                "withdraw",
+                "seller"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "wrong_state",
+              "wrong_state",
+              "canceled",
+              "withdrawn",
+              "conflict"
+            ],
+            "Withdrawn"
+          ],
+          "actual": [
+            [
+              "wrong_state",
+              "wrong_state",
+              "canceled",
+              "withdrawn",
+              "conflict"
+            ],
+            "Withdrawn"
+          ],
+          "basis": "Reserved edit and withdrawal denied and Withdrawn remains terminal",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-13",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "confirm",
+                "buyer",
+                10
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "not_ready"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "not_ready"
+            ],
+            "Reserved"
+          ],
+          "basis": "Accepted plan is required",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-14",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "seller",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "cancel",
+                "seller"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "waiting",
+              "complete",
+              "wrong_state"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "actual": [
+            [
+              "waiting",
+              "complete",
+              "wrong_state"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "basis": "Seller can confirm first and completed exchange cannot be canceled",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-15",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "approve"
+              ],
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "reject",
+                "Counterfeit"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "prohibited",
+              "reject"
+            ],
+            "Rejected",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "actual": [
+            [
+              "prohibited",
+              "reject"
+            ],
+            "Rejected",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "basis": "Prohibited approval fails before reasoned rejection",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-16",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "withdraw",
+                "seller"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "withdrawn"
+            ],
+            "Withdrawn"
+          ],
+          "actual": [
+            [
+              "withdrawn"
+            ],
+            "Withdrawn"
+          ],
+          "basis": "Pending listing can be withdrawn by owner",
+          "status": "PASS"
+        }
+      ]
+    },
+    "unseeded_post_fix": {
+      "exit_code": 0,
+      "cases": [
+        {
+          "id": "P01",
+          "group": "price",
+          "input": "0.99",
+          "expected": [
+            "below",
+            null
+          ],
+          "actual": [
+            "below",
+            null
+          ],
+          "basis": "PD-4 · Lower − one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P02",
+          "group": "price",
+          "input": "1.00",
+          "expected": [
+            "ok",
+            100
+          ],
+          "actual": [
+            "ok",
+            100
+          ],
+          "basis": "PD-5 · Lower bound",
+          "status": "PASS"
+        },
+        {
+          "id": "P03",
+          "group": "price",
+          "input": "1.01",
+          "expected": [
+            "ok",
+            101
+          ],
+          "actual": [
+            "ok",
+            101
+          ],
+          "basis": "PD-5 · Lower + one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P04",
+          "group": "price",
+          "input": "650.50",
+          "expected": [
+            "ok",
+            65050
+          ],
+          "actual": [
+            "ok",
+            65050
+          ],
+          "basis": "PD-5 · Nominal",
+          "status": "PASS"
+        },
+        {
+          "id": "P05",
+          "group": "price",
+          "input": "4999.99",
+          "expected": [
+            "ok",
+            499999
+          ],
+          "actual": [
+            "ok",
+            499999
+          ],
+          "basis": "PD-5 · Upper − one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P06",
+          "group": "price",
+          "input": "5000.00",
+          "expected": [
+            "ok",
+            500000
+          ],
+          "actual": [
+            "ok",
+            500000
+          ],
+          "basis": "PD-5 · Upper bound",
+          "status": "PASS"
+        },
+        {
+          "id": "P07",
+          "group": "price",
+          "input": "5000.01",
+          "expected": [
+            "above",
+            null
+          ],
+          "actual": [
+            "above",
+            null
+          ],
+          "basis": "PD-6 · Upper + one paise",
+          "status": "PASS"
+        },
+        {
+          "id": "P08",
+          "group": "price",
+          "input": "ten",
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Text input",
+          "status": "PASS"
+        },
+        {
+          "id": "P09",
+          "group": "price",
+          "input": null,
+          "expected": [
+            "missing",
+            null
+          ],
+          "actual": [
+            "missing",
+            null
+          ],
+          "basis": "PD-1 · Absent",
+          "status": "PASS"
+        },
+        {
+          "id": "P10",
+          "group": "price",
+          "input": "10.001",
+          "expected": [
+            "precision",
+            null
+          ],
+          "actual": [
+            "precision",
+            null
+          ],
+          "basis": "PD-3 · Excess precision",
+          "status": "PASS"
+        },
+        {
+          "id": "P11",
+          "group": "price",
+          "input": "-25",
+          "expected": [
+            "below",
+            null
+          ],
+          "actual": [
+            "below",
+            null
+          ],
+          "basis": "PD-4 · Negative",
+          "status": "PASS"
+        },
+        {
+          "id": "P12",
+          "group": "price",
+          "input": "10.9",
+          "expected": [
+            "ok",
+            1090
+          ],
+          "actual": [
+            "ok",
+            1090
+          ],
+          "basis": "PD-5 · Single decimal",
+          "status": "PASS"
+        },
+        {
+          "id": "P13",
+          "group": "price",
+          "input": true,
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Unexpected type",
+          "status": "PASS"
+        },
+        {
+          "id": "P14",
+          "group": "price",
+          "input": "",
+          "expected": [
+            "missing",
+            null
+          ],
+          "actual": [
+            "missing",
+            null
+          ],
+          "basis": "PD-1 · Empty",
+          "status": "PASS"
+        },
+        {
+          "id": "P15",
+          "group": "price",
+          "input": "1e2",
+          "expected": [
+            "malformed",
+            null
+          ],
+          "actual": [
+            "malformed",
+            null
+          ],
+          "basis": "PD-2 · Exponent notation",
+          "status": "PASS"
+        },
+        {
+          "id": "C01",
+          "group": "condition",
+          "input": 0,
+          "expected": false,
+          "actual": false,
+          "basis": "Below minimum",
+          "status": "PASS"
+        },
+        {
+          "id": "C02",
+          "group": "condition",
+          "input": 1,
+          "expected": true,
+          "actual": true,
+          "basis": "Minimum",
+          "status": "PASS"
+        },
+        {
+          "id": "C03",
+          "group": "condition",
+          "input": 2,
+          "expected": true,
+          "actual": true,
+          "basis": "Minimum + 1",
+          "status": "PASS"
+        },
+        {
+          "id": "C04",
+          "group": "condition",
+          "input": 3,
+          "expected": true,
+          "actual": true,
+          "basis": "Nominal",
+          "status": "PASS"
+        },
+        {
+          "id": "C05",
+          "group": "condition",
+          "input": 4,
+          "expected": true,
+          "actual": true,
+          "basis": "Maximum − 1",
+          "status": "PASS"
+        },
+        {
+          "id": "C06",
+          "group": "condition",
+          "input": 5,
+          "expected": true,
+          "actual": true,
+          "basis": "Maximum",
+          "status": "PASS"
+        },
+        {
+          "id": "C07",
+          "group": "condition",
+          "input": 6,
+          "expected": false,
+          "actual": false,
+          "basis": "Above maximum",
+          "status": "PASS"
+        },
+        {
+          "id": "C08",
+          "group": "condition",
+          "input": 2.5,
+          "expected": false,
+          "actual": false,
+          "basis": "Fractional",
+          "status": "PASS"
+        },
+        {
+          "id": "C09",
+          "group": "condition",
+          "input": null,
+          "expected": false,
+          "actual": false,
+          "basis": "Absent",
+          "status": "PASS"
+        },
+        {
+          "id": "C10",
+          "group": "condition",
+          "input": "3",
+          "expected": false,
+          "actual": false,
+          "basis": "String instead of integer",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-01",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "0123456789"
+          },
+          "expected": true,
+          "actual": true,
+          "basis": "All required fields and optional ISBN",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-02",
+          "group": "fields",
+          "input": {
+            "title": "   ",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "0123456789"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Trimmed title missing",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-03",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "isbn": "0123456789"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Edition too long",
+          "status": "PASS"
+        },
+        {
+          "id": "TX-04",
+          "group": "fields",
+          "input": {
+            "title": "Calculus",
+            "author": "Sample Author",
+            "edition": "3",
+            "isbn": "ABC"
+          },
+          "expected": false,
+          "actual": false,
+          "basis": "Malformed ISBN",
+          "status": "PASS"
+        },
+        {
+          "id": "M01",
+          "group": "moderation",
+          "input": [
+            false,
+            true,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "forbidden",
+          "actual": "forbidden",
+          "basis": "MD-1",
+          "status": "PASS"
+        },
+        {
+          "id": "M02",
+          "group": "moderation",
+          "input": [
+            true,
+            false,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "wrong_state",
+          "actual": "wrong_state",
+          "basis": "MD-2",
+          "status": "PASS"
+        },
+        {
+          "id": "M03",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "escalate",
+            null
+          ],
+          "expected": "invalid_action",
+          "actual": "invalid_action",
+          "basis": "MD-3",
+          "status": "PASS"
+        },
+        {
+          "id": "M04",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "approve",
+            null
+          ],
+          "expected": "prohibited",
+          "actual": "prohibited",
+          "basis": "MD-4",
+          "status": "PASS"
+        },
+        {
+          "id": "M05",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "approve",
+            null
+          ],
+          "expected": "approve",
+          "actual": "approve",
+          "basis": "MD-5",
+          "status": "PASS"
+        },
+        {
+          "id": "M06",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            null
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "M07",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            "Not an eligible edition"
+          ],
+          "expected": "reject",
+          "actual": "reject",
+          "basis": "MD-7",
+          "status": "PASS"
+        },
+        {
+          "id": "M08",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "reject",
+            "Counterfeit"
+          ],
+          "expected": "reject",
+          "actual": "reject",
+          "basis": "MD-7",
+          "status": "PASS"
+        },
+        {
+          "id": "M09",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            true,
+            "reject",
+            "   "
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "M10",
+          "group": "moderation",
+          "input": [
+            true,
+            true,
+            false,
+            "reject",
+            "   "
+          ],
+          "expected": "reason_required",
+          "actual": "reason_required",
+          "basis": "MD-6",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-01",
+          "group": "scenario",
+          "input": {
+            "fixture": "draft",
+            "steps": [
+              [
+                "submit",
+                "guest",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden"
+            ],
+            "Draft"
+          ],
+          "actual": [
+            [
+              "forbidden"
+            ],
+            "Draft"
+          ],
+          "basis": "Unverified caller denied",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-02",
+          "group": "scenario",
+          "input": {
+            "fixture": "draft",
+            "steps": [
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "0.99",
+                3
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "invalid_fields",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "invalid_fields",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Validate then submit",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-03",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "reject",
+                "Counterfeit"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "reject",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "actual": [
+            [
+              "reject",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "basis": "Reason recorded and rejected listing resubmitted",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-04",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "withdraw",
+                "buyer"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "wrong_state",
+              "forbidden"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "wrong_state",
+              "forbidden"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Pending edit and outsider withdrawal denied",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-05",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "edit",
+                "buyer"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "submit",
+                "seller",
+                {
+                  "title": "Calculus",
+                  "author": "Sample Author",
+                  "edition": "3",
+                  "isbn": "0123456789"
+                },
+                "20",
+                3
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "edited",
+              "submitted"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Active editing hides listing and requires another review",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-06",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "reserve",
+                "buyer"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "reserved",
+              "conflict"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "reserved",
+              "conflict"
+            ],
+            "Reserved"
+          ],
+          "basis": "Sequential duplicate reservation control",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-07",
+          "group": "scenario",
+          "input": {
+            "fixture": "active",
+            "steps": [
+              [
+                "reserve",
+                "seller"
+              ],
+              [
+                "reserve",
+                "guest"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "forbidden"
+            ],
+            "Active"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "forbidden"
+            ],
+            "Active"
+          ],
+          "basis": "Owner and guest cannot reserve",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-08",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "reserve",
+                "buyer"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "conflict"
+            ],
+            "PendingReview"
+          ],
+          "actual": [
+            [
+              "conflict"
+            ],
+            "PendingReview"
+          ],
+          "basis": "Unpublished listing cannot be reserved",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-09",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "cancel",
+                "other"
+              ],
+              [
+                "cancel",
+                "buyer"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "canceled",
+              "reserved"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "canceled",
+              "reserved"
+            ],
+            "Reserved"
+          ],
+          "basis": "Only participants can cancel and free the listing",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-10",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "cancel",
+                "seller"
+              ],
+              [
+                "reserve",
+                "other"
+              ],
+              [
+                "confirm",
+                "other",
+                10
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "waiting",
+              "canceled",
+              "reserved",
+              "not_ready"
+            ],
+            "Reserved",
+            [
+              null,
+              [],
+              2
+            ]
+          ],
+          "actual": [
+            [
+              "waiting",
+              "canceled",
+              "reserved",
+              "not_ready"
+            ],
+            "Reserved",
+            [
+              null,
+              [],
+              2
+            ]
+          ],
+          "basis": "Cancel after first confirmation and clear old plan and confirmations",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-11",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "guest",
+                10
+              ],
+              [
+                "confirm",
+                "other",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                9
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "confirm",
+                "seller",
+                10
+              ],
+              [
+                "confirm",
+                "seller",
+                11
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "forbidden",
+              "forbidden",
+              "not_ready",
+              "waiting",
+              "duplicate",
+              "complete",
+              "duplicate"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "actual": [
+            [
+              "forbidden",
+              "forbidden",
+              "not_ready",
+              "waiting",
+              "duplicate",
+              "complete",
+              "duplicate"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "basis": "Time gate, two distinct confirmations and replay",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-12",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "withdraw",
+                "seller"
+              ],
+              [
+                "edit",
+                "seller"
+              ],
+              [
+                "cancel",
+                "buyer"
+              ],
+              [
+                "withdraw",
+                "seller"
+              ],
+              [
+                "reserve",
+                "other"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "wrong_state",
+              "wrong_state",
+              "canceled",
+              "withdrawn",
+              "conflict"
+            ],
+            "Withdrawn"
+          ],
+          "actual": [
+            [
+              "wrong_state",
+              "wrong_state",
+              "canceled",
+              "withdrawn",
+              "conflict"
+            ],
+            "Withdrawn"
+          ],
+          "basis": "Reserved edit and withdrawal denied and Withdrawn remains terminal",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-13",
+          "group": "scenario",
+          "input": {
+            "fixture": "reserved",
+            "steps": [
+              [
+                "confirm",
+                "buyer",
+                10
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "not_ready"
+            ],
+            "Reserved"
+          ],
+          "actual": [
+            [
+              "not_ready"
+            ],
+            "Reserved"
+          ],
+          "basis": "Accepted plan is required",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-14",
+          "group": "scenario",
+          "input": {
+            "fixture": "planned",
+            "steps": [
+              [
+                "confirm",
+                "seller",
+                10
+              ],
+              [
+                "confirm",
+                "buyer",
+                10
+              ],
+              [
+                "cancel",
+                "seller"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "waiting",
+              "complete",
+              "wrong_state"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "actual": [
+            [
+              "waiting",
+              "complete",
+              "wrong_state"
+            ],
+            "Sold",
+            "exchange-1"
+          ],
+          "basis": "Seller can confirm first and completed exchange cannot be canceled",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-15",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "approve"
+              ],
+              [
+                "moderate",
+                "mod",
+                true,
+                true,
+                "reject",
+                "Counterfeit"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "prohibited",
+              "reject"
+            ],
+            "Rejected",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "actual": [
+            [
+              "prohibited",
+              "reject"
+            ],
+            "Rejected",
+            [
+              "mod",
+              "PendingReview",
+              "Rejected",
+              "Counterfeit"
+            ]
+          ],
+          "basis": "Prohibited approval fails before reasoned rejection",
+          "status": "PASS"
+        },
+        {
+          "id": "SC-16",
+          "group": "scenario",
+          "input": {
+            "fixture": "pending",
+            "steps": [
+              [
+                "withdraw",
+                "seller"
+              ]
+            ]
+          },
+          "expected": [
+            [
+              "withdrawn"
+            ],
+            "Withdrawn"
+          ],
+          "actual": [
+            [
+              "withdrawn"
+            ],
+            "Withdrawn"
+          ],
+          "basis": "Pending listing can be withdrawn by owner",
+          "status": "PASS"
+        }
+      ]
+    }
+  }
+}

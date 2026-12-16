@@ -1,0 +1,45 @@
+{
+  "supplied_pd": 24.5,
+  "supplied_h": 147,
+  "capacity_h_week": 60,
+  "pooled_weeks": 2.45,
+  "retained_h": 86,
+  "replacement_and_exchange_integration_h": 27,
+  "full_wbs_h": 174.0,
+  "cpm_finish": 28,
+  "leveled_finish": 31,
+  "critical_paths": [
+    [
+      "T01",
+      "M1",
+      "T02",
+      "M2",
+      "T04",
+      "T08",
+      "M3",
+      "T09",
+      "T11",
+      "M4"
+    ],
+    [
+      "T01",
+      "M1",
+      "T02",
+      "M2",
+      "T06",
+      "T07",
+      "T08",
+      "M3",
+      "T09",
+      "T11",
+      "M4"
+    ]
+  ],
+  "milestones": {
+    "M1": 4,
+    "M2": 8,
+    "M3": 24,
+    "M4": 31
+  },
+  "budget_inr": 25000
+}

@@ -1,0 +1,22 @@
+{
+  "functional_requirements": 12,
+  "nonfunctional_requirements": 8,
+  "all_requirement_testing_and_deferred_links_exist": true,
+  "ref_scenarios_tested": 16,
+  "passing_reference_checks": 55,
+  "price_decision_rules_covered": 6,
+  "moderation_decision_rules_covered": 7,
+  "supplied_estimates_unchanged": true,
+  "listed_state_transitions_checked": 17,
+  "zero_duration_milestones": 4,
+  "dependency_critical_paths": 2,
+  "dependency_finish_workdays": 28,
+  "leveled_finish_workdays": 31,
+  "daily_and_weekly_staff_limits_checked": true,
+  "exam_project_hours": 0,
+  "ranked_risks": 11,
+  "seeded_mutation_detected_and_retested": true,
+  "empirical_dre": "Unavailable",
+  "workshop_evidence": "Simulated record and proposed agenda",
+  "adoption_evidence": "Targets and measurement design"
+}

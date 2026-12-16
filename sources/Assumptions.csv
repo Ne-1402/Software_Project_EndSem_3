@@ -1,0 +1,18 @@
+ID,Provenance,Entry,Confirmation or evidence
+F-01,Case fact,"₹6,500 average annual textbook spend and mostly single-semester use",Case statement §1
+F-02,Case fact,"Four founders, ₹150,000 ceiling, exams in nine weeks",Case statement §1
+F-03,Case fact,Five supplied estimates and availability including Weeks 9–10 blackout,Inputs tab and Project Plan §3
+F-04,Case fact,500 listings and 150 transactions in first semester,Case statement §1
+D-01,Derived,"24.5 person-days, 147 person-hours, 60 hours/week, 2.45 pooled weeks",PERT and Capacity tabs
+D-02,Derived,CPM and resource schedule use weekday boundaries and task allocations,CPM and Resources tabs
+A-01,Proposed assumption,"Prices from ₹1.00 to ₹5,000.00 at ₹0.01 increments. Condition 1–5",Confirm affordability range and rating descriptions
+A-02,Proposed assumption,"Exact staff allocations, task durations and unsupplied scope effort","Confirm skills, term availability and task split"
+A-03,Proposed assumption,"Campus eligibility, campus locations, operational NFR targets and privacy periods",Confirm with university and moderator
+A-04,Proposed assumption,Use structured enquiry and payment at handover. Defer chat and in-app payments,"Confirm with buyers, sellers and mentor"
+A-05,Proposed assumption,"One open reservation, explicit cancellation, dual confirmation and no automatic expiry in MVP",Confirm handling for abandoned reservations
+A-06,Proposed assumption,Proposed spending and reserve. No salary cost assigned,Confirm funding eligibility
+A-07,Proposed assumption,"Risk scores, stage triggers and review ownership",Calibrate at baseline review
+S-01,Simulated,Workshop responses are role-based hypotheses,01 §5 and actual elicitation template
+S-02,Simulated,One deliberate seeded defect and one illustrated escape,05 §5 and evidence/defects.csv
+E-01,Executed locally,Reference rule suite and deliberate pre-fix rerun,evidence/test_runs.json
+E-02,Executed locally,"Calculation, traceability and packaging verification",evidence/validation.json and format_checks.json

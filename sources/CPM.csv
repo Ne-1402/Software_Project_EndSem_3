@@ -1,0 +1,16 @@
+ID,Pred,Dur,ES,EF,LS,LF,Float,Critical,Leveled ES,Leveled EF,Work window
+T01,—,4,0,4,0,4,0,Yes,0,4,W1 D1 start – W1 D4 close
+M1,T01,0,4,4,4,4,0,Yes,4,4,W1 D4 close
+T02,M1,4,4,8,4,8,0,Yes,4,8,W1 D5 start – W2 D3 close
+T03,M1,3,4,7,5,8,1,No,4,7,W1 D5 start – W2 D2 close
+M2,T02 T03,0,8,8,8,8,0,Yes,8,8,W2 D3 close
+T04,M2,8,8,16,8,16,0,Yes,8,16,W2 D4 start – W4 D1 close
+T05,M2,7,8,15,9,16,1,No,8,15,W2 D4 start – W3 D5 close
+T06,M2,4,8,12,8,12,0,Yes,8,12,W2 D4 start – W3 D2 close
+T07,T06,4,12,16,12,16,0,Yes,15,19,W4 D1 start – W4 D4 close
+T08,T04 T05 T07,5,16,21,16,21,0,Yes,19,24,W4 D5 start – W5 D4 close
+M3,T08,0,21,21,21,21,0,Yes,24,24,W5 D4 close
+T09,M3,5,21,26,21,26,0,Yes,24,29,W5 D5 start – W6 D4 close
+T10,M3,4,21,25,22,26,1,No,24,28,W5 D5 start – W6 D3 close
+T11,T09 T10,2,26,28,26,28,0,Yes,29,31,W6 D5 start – W7 D1 close
+M4,T11,0,28,28,28,28,0,Yes,31,31,W7 D1 close

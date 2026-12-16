@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="682" viewBox="0 0 950 682">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 L2 4 Z" fill="context-stroke"/></marker></defs>
+<rect width="950" height="682" fill="white"/>
+<rect x="15" y="16" width="300" height="635" rx="0" fill="none" stroke="#ADC2C5" stroke-width="1.3"/>
+<rect x="15" y="16" width="300" height="35" rx="0" fill="#EDF5F4" stroke="#ADC2C5" stroke-width="1.3"/>
+<text x="165.0" y="39" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Seller</text>
+<rect x="315" y="16" width="305" height="635" rx="0" fill="none" stroke="#ADC2C5" stroke-width="1.3"/>
+<rect x="315" y="16" width="305" height="35" rx="0" fill="#EDF5F4" stroke="#ADC2C5" stroke-width="1.3"/>
+<text x="467.5" y="39" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Marketplace</text>
+<rect x="620" y="16" width="315" height="635" rx="0" fill="none" stroke="#ADC2C5" stroke-width="1.3"/>
+<rect x="620" y="16" width="315" height="35" rx="0" fill="#EDF5F4" stroke="#ADC2C5" stroke-width="1.3"/>
+<text x="777.5" y="39" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Moderator</text>
+<circle cx="165" cy="78" r="8" fill="#233B50" stroke="#233B50" stroke-width="1.5"/>
+<rect x="70.0" y="110.5" width="190" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="165" y="137.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Enter or revise listing</text>
+<rect x="373.0" y="110.5" width="190" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468" y="137.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Validate fields and owner</text>
+<polygon points="468,196 488,209 468,222 448,209" fill="white" stroke="#496171" stroke-width="1.5"/>
+<rect x="75.0" y="187.5" width="180" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="165" y="214.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Correct returned errors</text>
+<rect x="373.0" y="264.5" width="190" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468" y="291.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Save PendingReview</text>
+<rect x="682.0" y="264.5" width="190" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="777" y="291.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Review against policy</text>
+<polygon points="777,352 797,365 777,378 757,365" fill="white" stroke="#496171" stroke-width="1.5"/>
+<rect x="373.0" y="390.5" width="190" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="468" y="417.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Publish Active + audit</text>
+<rect x="679.5" y="442.5" width="195" height="47" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="777" y="471.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Reject with reason + audit</text>
+<rect x="72.5" y="500.5" width="185" height="43" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="165" y="527.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">View reason and choose</text>
+<polygon points="165,561 185,574 165,587 145,574" fill="white" stroke="#496171" stroke-width="1.5"/>
+<circle cx="468" cy="595" r="12" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<circle cx="468" cy="595" r="7" fill="#233B50" stroke="#233B50" stroke-width="1.5"/>
+<circle cx="165" cy="627" r="12" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<circle cx="165" cy="627" r="7" fill="#233B50" stroke="#233B50" stroke-width="1.5"/>
+<polyline points="165,86 165,110" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="260,132 373,132" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="468,154 468,196" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="448,209 255,209" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="165,187 165,154" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="468,222 468,264" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="563,286 682,286" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="777,308 777,352" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="757,365 468,365 468,390" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="777,378 777,442" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="680,466 293,466 293,522 257,522" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="165,544 165,561" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="145,574 37,574 37,132 70,132" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="165,587 165,615" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="468,434 468,583" fill="none" stroke="#496171" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="350" y="199" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[invalid]</text>
+<text x="502" y="251" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[valid]</text>
+<text x="630" y="355" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[approve permitted]</text>
+<text x="852" y="420" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[reject, reason]</text>
+<text x="83" y="565" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[revise]</text>
+<text x="217" y="608" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#233B50">[stop]</text>
+</svg>

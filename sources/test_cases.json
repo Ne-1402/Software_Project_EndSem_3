@@ -1,0 +1,1096 @@
+{
+  "local_cases": [
+    {
+      "id": "P01",
+      "group": "price",
+      "input": "0.99",
+      "expected": [
+        "below",
+        null
+      ],
+      "basis": "PD-4 · Lower − one paise"
+    },
+    {
+      "id": "P02",
+      "group": "price",
+      "input": "1.00",
+      "expected": [
+        "ok",
+        100
+      ],
+      "basis": "PD-5 · Lower bound"
+    },
+    {
+      "id": "P03",
+      "group": "price",
+      "input": "1.01",
+      "expected": [
+        "ok",
+        101
+      ],
+      "basis": "PD-5 · Lower + one paise"
+    },
+    {
+      "id": "P04",
+      "group": "price",
+      "input": "650.50",
+      "expected": [
+        "ok",
+        65050
+      ],
+      "basis": "PD-5 · Nominal"
+    },
+    {
+      "id": "P05",
+      "group": "price",
+      "input": "4999.99",
+      "expected": [
+        "ok",
+        499999
+      ],
+      "basis": "PD-5 · Upper − one paise"
+    },
+    {
+      "id": "P06",
+      "group": "price",
+      "input": "5000.00",
+      "expected": [
+        "ok",
+        500000
+      ],
+      "basis": "PD-5 · Upper bound"
+    },
+    {
+      "id": "P07",
+      "group": "price",
+      "input": "5000.01",
+      "expected": [
+        "above",
+        null
+      ],
+      "basis": "PD-6 · Upper + one paise"
+    },
+    {
+      "id": "P08",
+      "group": "price",
+      "input": "ten",
+      "expected": [
+        "malformed",
+        null
+      ],
+      "basis": "PD-2 · Text input"
+    },
+    {
+      "id": "P09",
+      "group": "price",
+      "input": null,
+      "expected": [
+        "missing",
+        null
+      ],
+      "basis": "PD-1 · Absent"
+    },
+    {
+      "id": "P10",
+      "group": "price",
+      "input": "10.001",
+      "expected": [
+        "precision",
+        null
+      ],
+      "basis": "PD-3 · Excess precision"
+    },
+    {
+      "id": "P11",
+      "group": "price",
+      "input": "-25",
+      "expected": [
+        "below",
+        null
+      ],
+      "basis": "PD-4 · Negative"
+    },
+    {
+      "id": "P12",
+      "group": "price",
+      "input": "10.9",
+      "expected": [
+        "ok",
+        1090
+      ],
+      "basis": "PD-5 · Single decimal"
+    },
+    {
+      "id": "P13",
+      "group": "price",
+      "input": true,
+      "expected": [
+        "malformed",
+        null
+      ],
+      "basis": "PD-2 · Unexpected type"
+    },
+    {
+      "id": "P14",
+      "group": "price",
+      "input": "",
+      "expected": [
+        "missing",
+        null
+      ],
+      "basis": "PD-1 · Empty"
+    },
+    {
+      "id": "P15",
+      "group": "price",
+      "input": "1e2",
+      "expected": [
+        "malformed",
+        null
+      ],
+      "basis": "PD-2 · Exponent notation"
+    },
+    {
+      "id": "C01",
+      "group": "condition",
+      "input": 0,
+      "expected": false,
+      "basis": "Below minimum"
+    },
+    {
+      "id": "C02",
+      "group": "condition",
+      "input": 1,
+      "expected": true,
+      "basis": "Minimum"
+    },
+    {
+      "id": "C03",
+      "group": "condition",
+      "input": 2,
+      "expected": true,
+      "basis": "Minimum + 1"
+    },
+    {
+      "id": "C04",
+      "group": "condition",
+      "input": 3,
+      "expected": true,
+      "basis": "Nominal"
+    },
+    {
+      "id": "C05",
+      "group": "condition",
+      "input": 4,
+      "expected": true,
+      "basis": "Maximum − 1"
+    },
+    {
+      "id": "C06",
+      "group": "condition",
+      "input": 5,
+      "expected": true,
+      "basis": "Maximum"
+    },
+    {
+      "id": "C07",
+      "group": "condition",
+      "input": 6,
+      "expected": false,
+      "basis": "Above maximum"
+    },
+    {
+      "id": "C08",
+      "group": "condition",
+      "input": 2.5,
+      "expected": false,
+      "basis": "Fractional"
+    },
+    {
+      "id": "C09",
+      "group": "condition",
+      "input": null,
+      "expected": false,
+      "basis": "Absent"
+    },
+    {
+      "id": "C10",
+      "group": "condition",
+      "input": "3",
+      "expected": false,
+      "basis": "String instead of integer"
+    },
+    {
+      "id": "TX-01",
+      "group": "fields",
+      "input": {
+        "title": "Calculus",
+        "author": "Sample Author",
+        "edition": "3",
+        "isbn": "0123456789"
+      },
+      "expected": true,
+      "basis": "All required fields and optional ISBN"
+    },
+    {
+      "id": "TX-02",
+      "group": "fields",
+      "input": {
+        "title": "   ",
+        "author": "Sample Author",
+        "edition": "3",
+        "isbn": "0123456789"
+      },
+      "expected": false,
+      "basis": "Trimmed title missing"
+    },
+    {
+      "id": "TX-03",
+      "group": "fields",
+      "input": {
+        "title": "Calculus",
+        "author": "Sample Author",
+        "edition": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "isbn": "0123456789"
+      },
+      "expected": false,
+      "basis": "Edition too long"
+    },
+    {
+      "id": "TX-04",
+      "group": "fields",
+      "input": {
+        "title": "Calculus",
+        "author": "Sample Author",
+        "edition": "3",
+        "isbn": "ABC"
+      },
+      "expected": false,
+      "basis": "Malformed ISBN"
+    },
+    {
+      "id": "M01",
+      "group": "moderation",
+      "input": [
+        false,
+        true,
+        false,
+        "approve",
+        null
+      ],
+      "expected": "forbidden",
+      "basis": "MD-1"
+    },
+    {
+      "id": "M02",
+      "group": "moderation",
+      "input": [
+        true,
+        false,
+        false,
+        "approve",
+        null
+      ],
+      "expected": "wrong_state",
+      "basis": "MD-2"
+    },
+    {
+      "id": "M03",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        true,
+        "escalate",
+        null
+      ],
+      "expected": "invalid_action",
+      "basis": "MD-3"
+    },
+    {
+      "id": "M04",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        true,
+        "approve",
+        null
+      ],
+      "expected": "prohibited",
+      "basis": "MD-4"
+    },
+    {
+      "id": "M05",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        false,
+        "approve",
+        null
+      ],
+      "expected": "approve",
+      "basis": "MD-5"
+    },
+    {
+      "id": "M06",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        false,
+        "reject",
+        null
+      ],
+      "expected": "reason_required",
+      "basis": "MD-6"
+    },
+    {
+      "id": "M07",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        false,
+        "reject",
+        "Not an eligible edition"
+      ],
+      "expected": "reject",
+      "basis": "MD-7"
+    },
+    {
+      "id": "M08",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        true,
+        "reject",
+        "Counterfeit"
+      ],
+      "expected": "reject",
+      "basis": "MD-7"
+    },
+    {
+      "id": "M09",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        true,
+        "reject",
+        "   "
+      ],
+      "expected": "reason_required",
+      "basis": "MD-6"
+    },
+    {
+      "id": "M10",
+      "group": "moderation",
+      "input": [
+        true,
+        true,
+        false,
+        "reject",
+        "   "
+      ],
+      "expected": "reason_required",
+      "basis": "MD-6"
+    },
+    {
+      "id": "SC-01",
+      "group": "scenario",
+      "input": {
+        "fixture": "draft",
+        "steps": [
+          [
+            "submit",
+            "guest",
+            {
+              "title": "Calculus",
+              "author": "Sample Author",
+              "edition": "3",
+              "isbn": "0123456789"
+            },
+            "20",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "forbidden"
+        ],
+        "Draft"
+      ],
+      "basis": "Unverified caller denied"
+    },
+    {
+      "id": "SC-02",
+      "group": "scenario",
+      "input": {
+        "fixture": "draft",
+        "steps": [
+          [
+            "submit",
+            "seller",
+            {
+              "title": "Calculus",
+              "author": "Sample Author",
+              "edition": "3",
+              "isbn": "0123456789"
+            },
+            "0.99",
+            3
+          ],
+          [
+            "submit",
+            "seller",
+            {
+              "title": "Calculus",
+              "author": "Sample Author",
+              "edition": "3",
+              "isbn": "0123456789"
+            },
+            "20",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "invalid_fields",
+          "submitted"
+        ],
+        "PendingReview"
+      ],
+      "basis": "Validate then submit"
+    },
+    {
+      "id": "SC-03",
+      "group": "scenario",
+      "input": {
+        "fixture": "pending",
+        "steps": [
+          [
+            "moderate",
+            "mod",
+            true,
+            true,
+            "reject",
+            "Counterfeit"
+          ],
+          [
+            "edit",
+            "seller"
+          ],
+          [
+            "submit",
+            "seller",
+            {
+              "title": "Calculus",
+              "author": "Sample Author",
+              "edition": "3",
+              "isbn": "0123456789"
+            },
+            "20",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "reject",
+          "edited",
+          "submitted"
+        ],
+        "PendingReview",
+        [
+          "mod",
+          "PendingReview",
+          "Rejected",
+          "Counterfeit"
+        ]
+      ],
+      "basis": "Reason recorded and rejected listing resubmitted"
+    },
+    {
+      "id": "SC-04",
+      "group": "scenario",
+      "input": {
+        "fixture": "pending",
+        "steps": [
+          [
+            "edit",
+            "seller"
+          ],
+          [
+            "withdraw",
+            "buyer"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "wrong_state",
+          "forbidden"
+        ],
+        "PendingReview"
+      ],
+      "basis": "Pending edit and outsider withdrawal denied"
+    },
+    {
+      "id": "SC-05",
+      "group": "scenario",
+      "input": {
+        "fixture": "active",
+        "steps": [
+          [
+            "edit",
+            "buyer"
+          ],
+          [
+            "edit",
+            "seller"
+          ],
+          [
+            "submit",
+            "seller",
+            {
+              "title": "Calculus",
+              "author": "Sample Author",
+              "edition": "3",
+              "isbn": "0123456789"
+            },
+            "20",
+            3
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "forbidden",
+          "edited",
+          "submitted"
+        ],
+        "PendingReview"
+      ],
+      "basis": "Active editing hides listing and requires another review"
+    },
+    {
+      "id": "SC-06",
+      "group": "scenario",
+      "input": {
+        "fixture": "active",
+        "steps": [
+          [
+            "reserve",
+            "buyer"
+          ],
+          [
+            "reserve",
+            "other"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "reserved",
+          "conflict"
+        ],
+        "Reserved"
+      ],
+      "basis": "Sequential duplicate reservation control"
+    },
+    {
+      "id": "SC-07",
+      "group": "scenario",
+      "input": {
+        "fixture": "active",
+        "steps": [
+          [
+            "reserve",
+            "seller"
+          ],
+          [
+            "reserve",
+            "guest"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "forbidden",
+          "forbidden"
+        ],
+        "Active"
+      ],
+      "basis": "Owner and guest cannot reserve"
+    },
+    {
+      "id": "SC-08",
+      "group": "scenario",
+      "input": {
+        "fixture": "pending",
+        "steps": [
+          [
+            "reserve",
+            "buyer"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "conflict"
+        ],
+        "PendingReview"
+      ],
+      "basis": "Unpublished listing cannot be reserved"
+    },
+    {
+      "id": "SC-09",
+      "group": "scenario",
+      "input": {
+        "fixture": "reserved",
+        "steps": [
+          [
+            "cancel",
+            "other"
+          ],
+          [
+            "cancel",
+            "buyer"
+          ],
+          [
+            "reserve",
+            "other"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "forbidden",
+          "canceled",
+          "reserved"
+        ],
+        "Reserved"
+      ],
+      "basis": "Only participants can cancel and free the listing"
+    },
+    {
+      "id": "SC-10",
+      "group": "scenario",
+      "input": {
+        "fixture": "planned",
+        "steps": [
+          [
+            "confirm",
+            "buyer",
+            10
+          ],
+          [
+            "cancel",
+            "seller"
+          ],
+          [
+            "reserve",
+            "other"
+          ],
+          [
+            "confirm",
+            "other",
+            10
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "waiting",
+          "canceled",
+          "reserved",
+          "not_ready"
+        ],
+        "Reserved",
+        [
+          null,
+          [],
+          2
+        ]
+      ],
+      "basis": "Cancel after first confirmation and clear old plan and confirmations"
+    },
+    {
+      "id": "SC-11",
+      "group": "scenario",
+      "input": {
+        "fixture": "planned",
+        "steps": [
+          [
+            "confirm",
+            "guest",
+            10
+          ],
+          [
+            "confirm",
+            "other",
+            10
+          ],
+          [
+            "confirm",
+            "buyer",
+            9
+          ],
+          [
+            "confirm",
+            "buyer",
+            10
+          ],
+          [
+            "confirm",
+            "buyer",
+            10
+          ],
+          [
+            "confirm",
+            "seller",
+            10
+          ],
+          [
+            "confirm",
+            "seller",
+            11
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "forbidden",
+          "forbidden",
+          "not_ready",
+          "waiting",
+          "duplicate",
+          "complete",
+          "duplicate"
+        ],
+        "Sold",
+        "exchange-1"
+      ],
+      "basis": "Time gate, two distinct confirmations and replay"
+    },
+    {
+      "id": "SC-12",
+      "group": "scenario",
+      "input": {
+        "fixture": "reserved",
+        "steps": [
+          [
+            "withdraw",
+            "seller"
+          ],
+          [
+            "edit",
+            "seller"
+          ],
+          [
+            "cancel",
+            "buyer"
+          ],
+          [
+            "withdraw",
+            "seller"
+          ],
+          [
+            "reserve",
+            "other"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "wrong_state",
+          "wrong_state",
+          "canceled",
+          "withdrawn",
+          "conflict"
+        ],
+        "Withdrawn"
+      ],
+      "basis": "Reserved edit and withdrawal denied and Withdrawn remains terminal"
+    },
+    {
+      "id": "SC-13",
+      "group": "scenario",
+      "input": {
+        "fixture": "reserved",
+        "steps": [
+          [
+            "confirm",
+            "buyer",
+            10
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "not_ready"
+        ],
+        "Reserved"
+      ],
+      "basis": "Accepted plan is required"
+    },
+    {
+      "id": "SC-14",
+      "group": "scenario",
+      "input": {
+        "fixture": "planned",
+        "steps": [
+          [
+            "confirm",
+            "seller",
+            10
+          ],
+          [
+            "confirm",
+            "buyer",
+            10
+          ],
+          [
+            "cancel",
+            "seller"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "waiting",
+          "complete",
+          "wrong_state"
+        ],
+        "Sold",
+        "exchange-1"
+      ],
+      "basis": "Seller can confirm first and completed exchange cannot be canceled"
+    },
+    {
+      "id": "SC-15",
+      "group": "scenario",
+      "input": {
+        "fixture": "pending",
+        "steps": [
+          [
+            "moderate",
+            "mod",
+            true,
+            true,
+            "approve"
+          ],
+          [
+            "moderate",
+            "mod",
+            true,
+            true,
+            "reject",
+            "Counterfeit"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "prohibited",
+          "reject"
+        ],
+        "Rejected",
+        [
+          "mod",
+          "PendingReview",
+          "Rejected",
+          "Counterfeit"
+        ]
+      ],
+      "basis": "Prohibited approval fails before reasoned rejection"
+    },
+    {
+      "id": "SC-16",
+      "group": "scenario",
+      "input": {
+        "fixture": "pending",
+        "steps": [
+          [
+            "withdraw",
+            "seller"
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "withdrawn"
+        ],
+        "Withdrawn"
+      ],
+      "basis": "Pending listing can be withdrawn by owner"
+    }
+  ],
+  "product_cases": [
+    {
+      "id": "WEB-01",
+      "requirement": "FR-01",
+      "procedure": "In staging use valid, missing and expired campus assertions. Inspect the server session.",
+      "expected": "Only a valid assertion creates member access.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-02",
+      "requirement": "FR-02",
+      "procedure": "Submit a valid form followed by a missing title and invalid price on fresh drafts.",
+      "expected": "Valid input creates one pending entry. Invalid input preserves draft with field-specific errors.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-03",
+      "requirement": "FR-03",
+      "procedure": "Seed same-title books in Active and Reserved. Filter title, ISBN, price and condition and advance page.",
+      "expected": "Only matching Active books display in stable ID order. Malformed bounds return validation error.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-04",
+      "requirement": "FR-04",
+      "procedure": "Replay MD-1–MD-7 through the moderator interface and query persisted queue/audit.",
+      "expected": "Only successful decisions update status. Every rejection includes reason.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-05",
+      "requirement": "FR-05",
+      "procedure": "Reject a listing, edit and resubmit as owner. Try edit as another verified student.",
+      "expected": "Original ID persists and outsider denied. Pending remains hidden.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-06",
+      "requirement": "FR-06",
+      "procedure": "Send two simultaneous reserve API requests from different verified non-owners.",
+      "expected": "One succeeds, one conflicts and storage has one live reservation.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-07",
+      "requirement": "FR-07",
+      "procedure": "Send condition enquiry and fixed reply. Check views and API as seller, buyer, unrelated account and reviewer.",
+      "expected": "Only participants and authorized reviewer can access fixed content. No personal contact in public payload.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-08",
+      "requirement": "FR-08",
+      "procedure": "Propose a valid location/time, try unapproved venue and past time, accept and cancel as participant.",
+      "expected": "Valid plan becomes private and accepted. Invalid plans rejected. Cancellation releases listing and resets confirmations.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-09",
+      "requirement": "FR-09",
+      "procedure": "Attempt early confirmation, submit both eligible confirmations and replay. Query persisted exchange.",
+      "expected": "Only two valid distinct confirmations produce exactly one exchange.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "WEB-10",
+      "requirement": "FR-10",
+      "procedure": "Seed republish and completion replays, excluded test records and events across both semester boundaries.",
+      "expected": "Half-open interval counts distinct eligible first publishes and exchanges. Outsiders denied.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "DEF-11",
+      "requirement": "FR-11",
+      "procedure": "Send two ordered messages and retry first idempotency key. Request conversation as outsider.",
+      "expected": "Exactly two ordered messages to participants only.",
+      "actual": null,
+      "status": "Deferred"
+    },
+    {
+      "id": "DEF-12",
+      "requirement": "FR-12",
+      "procedure": "Use provider sandbox to send success, failure and duplicate events across two reservations.",
+      "expected": "Payment records show correct outcomes and deduplication independently of exchange state.",
+      "actual": null,
+      "status": "Deferred"
+    },
+    {
+      "id": "NV-01",
+      "requirement": "NFR-01",
+      "procedure": "Seed 30 submitted listings in staging including 10 prohibited and 10 discretionary rejections. Attempt bypass and export matching status/audit records. Include admin API.",
+      "expected": "30/30 match policy. Zero bypasses and zero missing required records.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-02",
+      "requirement": "NFR-02",
+      "procedure": "Exercise 24 anonymous, outsider, wrong-role and revoked-session API attempts plus five aggregate exports. Inspect status and payload.",
+      "expected": "24/24 attempts denied without restricted payload. 5/5 exports contain only aggregates.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-03",
+      "requirement": "NFR-03",
+      "procedure": "Observe 10 consenting campus users using a phone browser with a verified session and prepared book data. Time from listing form open to confirmation. No coaching.",
+      "expected": "At least 8/10 complete within 180 seconds.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-04",
+      "requirement": "NFR-04",
+      "procedure": "Run four journeys (sign-in, submit, search, reserve) on one current desktop browser and measure foreground/background contrast on all journey screens.",
+      "expected": "4/4 journeys complete without traps and 100% of normal text samples meet 4.5:1.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-05",
+      "requirement": "NFR-05",
+      "procedure": "Probe sign-in readiness and catalogue every 5 minutes from two locations. A sample succeeds when both probes pass within 5 seconds. Exclude only independently confirmed probe outages. Count maintenance.",
+      "expected": "At least 99.0% of valid paired samples pass and at least 95% of scheduled pairs are valid.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-06",
+      "requirement": "NFR-06",
+      "procedure": "Seed 1,000 Active listings and 500 non-Active listings. Run 20 concurrent clients at one mixed-filter search per second each for 10 minutes after a 2-minute warm-up. Include network roundtrip from same region.",
+      "expected": "p95 ≤ 1,000 ms and HTTP error rate under 1%.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-07",
+      "requirement": "NFR-07",
+      "procedure": "Restore latest daily backup into isolated staging twice from interruption start. Compare restore timestamp and sample 20 record relationships per run.",
+      "expected": "2/2 within RTO and RPO. 40/40 associations intact.",
+      "actual": null,
+      "status": "Planned"
+    },
+    {
+      "id": "NV-08",
+      "requirement": "NFR-08",
+      "procedure": "Compare product CI rule coverage with the 10 BR IDs after every candidate build. Verify a deliberately failing rule check blocks promotion.",
+      "expected": "10/10 have a passing automated case and one injected regression blocks promotion.",
+      "actual": null,
+      "status": "Planned"
+    }
+  ]
+}

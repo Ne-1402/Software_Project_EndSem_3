@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="725" viewBox="0 0 950 725">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 L2 4 Z" fill="context-stroke"/></marker></defs>
+<rect width="950" height="725" fill="white"/>
+<rect x="155" y="20" width="640" height="680" rx="0" fill="white" stroke="#496171" stroke-width="1.3"/>
+<text x="176" y="51" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#233B50">ThriftKart system boundary</text>
+<rect x="484" y="499" width="250" height="158" rx="6" fill="#FAF4EC" stroke="#A89070" stroke-width="1.3"/>
+<polyline points="80,177 410,98" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 355,172" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 355,314" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 355,466" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 355,542" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 355,618" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,177 599,542" fill="none" stroke="#AA986F" stroke-width="1.5"/>
+<polyline points="80,506 410,98" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 355,242" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 355,390" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 355,466" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 355,542" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 355,618" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="80,506 599,542" fill="none" stroke="#AA986F" stroke-width="1.5"/>
+<polyline points="80,506 599,618" fill="none" stroke="#AA986F" stroke-width="1.5"/>
+<polyline points="858,207 599,235" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="858,207 599,415" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<polyline points="858,475 599,415" fill="none" stroke="#A4B4BD" stroke-width="1.5"/>
+<ellipse cx="410" cy="98" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="410" y="95" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-01</text>
+<text x="410" y="113" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Verify campus account</text>
+<ellipse cx="355" cy="172" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="169" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-02</text>
+<text x="355" y="187" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Create and submit listing</text>
+<ellipse cx="355" cy="242" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="239" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-03</text>
+<text x="355" y="257" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Search available books</text>
+<ellipse cx="599" cy="235" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="599" y="232" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-04</text>
+<text x="599" y="250" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Moderate listings</text>
+<ellipse cx="355" cy="314" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="311" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-05</text>
+<text x="355" y="329" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Edit or withdraw listing</text>
+<ellipse cx="355" cy="390" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="387" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-06</text>
+<text x="355" y="405" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Reserve a book</text>
+<ellipse cx="355" cy="466" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="463" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-07</text>
+<text x="355" y="481" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Send structured enquiry</text>
+<ellipse cx="355" cy="542" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="539" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-08</text>
+<text x="355" y="557" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Coordinate handover</text>
+<ellipse cx="355" cy="618" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="355" y="615" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-09</text>
+<text x="355" y="633" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Record completion</text>
+<ellipse cx="599" cy="415" rx="109" ry="29" fill="#EDF5F4" stroke="#496171" stroke-width="1.4"/>
+<text x="599" y="412" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-10</text>
+<text x="599" y="430" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Export adoption counts</text>
+<ellipse cx="599" cy="542" rx="109" ry="29" fill="#FAF4EC" stroke="#496171" stroke-width="1.4"/>
+<text x="599" y="539" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-11</text>
+<text x="599" y="557" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">Real-time chat (future)</text>
+<ellipse cx="599" cy="618" rx="109" ry="29" fill="#FAF4EC" stroke="#496171" stroke-width="1.4"/>
+<text x="599" y="615" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#233B50">UC-12</text>
+<text x="599" y="633" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">In-app payment (future)</text>
+<circle cx="64" cy="153" r="8" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<polyline points="64,161 64,183 52,199" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="64,183 76,199" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="50,169 78,169" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="64" y="220" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Seller</text>
+<circle cx="64" cy="482" r="8" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<polyline points="64,490 64,512 52,528" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="64,512 76,528" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="50,498 78,498" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="64" y="549" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Buyer</text>
+<circle cx="874" cy="183" r="8" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<polyline points="874,191 874,213 862,229" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="874,213 886,229" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="860,199 888,199" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="874" y="250" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Moderator</text>
+<circle cx="874" cy="451" r="8" fill="white" stroke="#233B50" stroke-width="1.5"/>
+<polyline points="874,459 874,481 862,497" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="874,481 886,497" fill="none" stroke="#496171" stroke-width="1.5"/>
+<polyline points="860,467 888,467" fill="none" stroke="#496171" stroke-width="1.5"/>
+<text x="874" y="518" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#233B50">Mentor</text>
+<text x="609" y="682" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle" fill="#233B50">Shaded future use cases are deferred.</text>
+</svg>

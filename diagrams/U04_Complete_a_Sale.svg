@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="871" viewBox="0 0 960 871">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 L2 4 Z" fill="context-stroke"/></marker></defs>
+<rect width="960" height="871" fill="white"/>
+<rect x="7.0" y="13.0" width="176" height="42" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="95" y="39.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Buyer</text>
+<polyline points="95,55 95,853" fill="none" stroke="#99ADBA" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="262.0" y="13.0" width="176" height="42" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="350" y="39.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Exchange service</text>
+<polyline points="350,55 350,853" fill="none" stroke="#99ADBA" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="522.0" y="13.0" width="176" height="42" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="610" y="39.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Store / audit</text>
+<polyline points="610,55 610,853" fill="none" stroke="#99ADBA" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="777.0" y="13.0" width="176" height="42" rx="8" fill="#EDF5F4" stroke="#496171" stroke-width="1.3"/>
+<text x="865" y="39.0" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#233B50">Seller</text>
+<polyline points="865,55 865,853" fill="none" stroke="#99ADBA" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polyline points="95,97 350,97" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="222.5" y="90" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">reserve(listingId)</text>
+<text x="21" y="138" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#233B50">alt [verified non-owner and Active]</text>
+<polyline points="350,168 610,168" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="161" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">claim unique live reservation and set Reserved</text>
+<polyline points="95,211 350,211" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="222.5" y="204" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">propose campus plan</text>
+<polyline points="865,254 350,254" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="607.5" y="247" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">accept campus plan</text>
+<polyline points="350,297 610,297" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="290" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">persist accepted meeting time and place</text>
+<text x="35" y="338" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#233B50">alt [handover occurs and both participants confirm]</text>
+<polyline points="95,368 865,368" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">meet and exchange book and payment in person</text>
+<polyline points="95,411 350,411" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="222.5" y="404" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">confirm(reservationId)</text>
+<polyline points="350,454 610,454" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="447" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">store first participant confirmation</text>
+<polyline points="865,497 350,497" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="607.5" y="490" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">confirm(reservationId)</text>
+<polyline points="350,540 610,540" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="533" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">create one Sale and set Sold atomically</text>
+<polyline points="350,583 865,583" fill="none" stroke="#176657" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="607.5" y="576" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">completed exchange ID</text>
+<polyline points="26,600 934,600" fill="none" stroke="#8AA0AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="35" y="619" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#233B50">else [outsider, premature or repeated confirmation]</text>
+<polyline points="350,649 95,649" fill="none" stroke="#176657" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="222.5" y="642" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">reject / return existing outcome without mutation</text>
+<polyline points="26,666 934,666" fill="none" stroke="#8AA0AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="35" y="685" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#233B50">else [participant cancels before completion]</text>
+<polyline points="350,715 610,715" fill="none" stroke="#176657" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480.0" y="708" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">clear confirmations and set Active</text>
+<rect x="26" y="319" width="908" height="421" rx="0" fill="none" stroke="#8AA0AD" stroke-width="1.3"/>
+<polyline points="12,753 948,753" fill="none" stroke="#8AA0AD" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="21" y="772" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start" fill="#233B50">else [ineligible or unavailable]</text>
+<polyline points="350,802 95,802" fill="none" stroke="#176657" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="222.5" y="795" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#233B50">deny without creating reservation</text>
+<rect x="12" y="119" width="936" height="703" rx="0" fill="none" stroke="#8AA0AD" stroke-width="1.3"/>
+</svg>

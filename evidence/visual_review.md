@@ -1,0 +1,7 @@
+# Export verification record
+
+- Rendered the four final Word reports to PDF with bundled LibreOffice. Opened the genuine Word packages and checked the native paragraphs, tables and student details. Reviewed page images for layout, repeated table headers, labels, page numbers and diagram placement.
+- Rendered and reviewed all 40 pages of the final combined A4 PDF. Confirmed the seven contents entries and page references, readable figures and the rupee symbol in tables and prose. The PDF validation also checks page count, text bounds, bookmarks and link objects.
+- Opened all nine diagram exports as PNGs and parsed the paired SVG sources. Reviewed the seven UML figures and the schedule figures, including readable state labels, four milestone diamonds and the exam blackout.
+- Rendered review ranges of all 14 workbook tabs and inspected their titles, columns, numerical values and schedule colors. Independently opened and re-exported a copy with LibreOffice Calc. The 16 main values agreed and no formula error cells were found. A sensitivity check in the authoring engine increased the Listing optimistic input by six person-days, observed the supplied total change from 147 to 153 hours, then restored the original input.
+- Checked the saved workbook formula structure and worksheet part order. The workbook was verified through its saved caches, the authoring engine and LibreOffice. Microsoft Excel desktop rendering was outside the verification run.

@@ -1,0 +1,20 @@
+{
+  "pdf_page_counts": {
+    "01_SRS": 10,
+    "02_UML_Package": 8,
+    "03_Project_Plan": 5,
+    "05_Test_Plan_and_Evidence": 6,
+    "06_Risk_Register_and_Closure": 5,
+    "08_Combined_Submission": 40
+  },
+  "all_pdf_pages_a4": true,
+  "pdf_characters_inside_pages": true,
+  "rupee_text_recovered_from_pdf": true,
+  "editable_docx_opened": 4,
+  "svg_png_pairs_checked": 9,
+  "workbook_sheet_count": 14,
+  "cached_workbook_errors": 0,
+  "saved_workbook_matches_independent_calculation": true,
+  "combined_clickable_contents_links": 7,
+  "combined_bookmarks": true
+}

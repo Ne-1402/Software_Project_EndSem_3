@@ -1,0 +1,21 @@
+Requirement,Priority,Scope,Use case,Design,Test IDs
+FR-01,Must,MVP,UC-01,Account.verify,SC-01 WEB-01
+FR-02,Must,MVP,UC-02,Listing.submit,P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14 P15 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 TX-01 TX-02 TX-03 TX-04 SC-02 WEB-02
+FR-03,Must,MVP,UC-03,Catalogue.search,WEB-03
+FR-04,Must,MVP,UC-04,ModerationCase.decide,M01 M02 M03 M04 M05 M06 M07 M08 M09 M10 SC-15 WEB-04
+FR-05,Must,MVP,UC-05,Listing.edit / withdraw,SC-03 SC-04 SC-05 SC-12 SC-16 WEB-05
+FR-06,Must,MVP,UC-06,Reservation.reserve,SC-06 SC-07 SC-08 WEB-06
+FR-07,Should,MVP,UC-07,Enquiry.send / respond,WEB-07
+FR-08,Must,MVP,UC-08,Reservation.plan / cancel,SC-09 SC-10 WEB-08
+FR-09,Must,MVP,UC-09,Reservation.confirm / Sale.record,SC-11 SC-13 SC-14 WEB-09
+FR-10,Should,MVP,UC-10,Reporting.adoption,WEB-10
+FR-11,Won’t this release,Deferred,UC-11,Future conversation service,DEF-11
+FR-12,Won’t this release,Deferred,UC-12,Future PaymentPort,DEF-12
+NFR-01,Must,Product verification planned,—,ModerationCase / AuditEvent,NV-01
+NFR-02,Must,Product verification planned,—,Account / access policy / Reporting,NV-02
+NFR-03,Should,Product verification planned,—,Listing form,NV-03
+NFR-04,Must,Product verification planned,—,Web interface,NV-04
+NFR-05,Should,Product verification planned,—,Runtime / monitoring,NV-05
+NFR-06,Should,Product verification planned,—,Catalogue / indexed storage,NV-06
+NFR-07,Must,Product verification planned,—,Managed store and backup,NV-07
+NFR-08,Should,Product verification planned,—,Domain services / CI,NV-08

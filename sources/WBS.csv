@@ -1,0 +1,16 @@
+ID,Work package,Predecessors,Duration (working days),Effort (h),Owner allocation (h/day),Exit criteria
+T01,Requirements and baseline plan,—,4,10.0,Student A 2.5,"Case analysis, workshop design, SRS and plan baseline"
+M1,Requirements baseline,T01,0,0,Checkpoint,Baseline recorded at end of preceding work block
+T02,Architecture and UML,M1,4,12,Student B 3,Diagrams and interfaces reviewed for lifecycle consistency
+T03,Test design and risk planning,M1,3,9,Student A 3,Decision coverage and risk responses reviewed
+M2,Design baseline,T02 T03,0,0,Checkpoint,Design and QA baselines ready
+T04,Listing and search,M2,8,40.0,"Student A 2.5, Student B 2.5","Listing validation, visibility and search demonstration"
+T05,Admin moderation,M2,7,20.0,Student C 2.857,"Queue, decision reasons and audit checks"
+T06,Campus eligibility,M2,4,12,Student D 3,Eligibility and role contract verified
+T07,Structured enquiry,T06,4,12,Student C 3,Private request and fixed response verified
+T08,"Reservation, completion and integration",T04 T05 T07,5,15,Student D 3,"Exchange flow, aggregate export and interfaces integrated"
+M3,Integrated candidate,T08,0,0,Checkpoint,Integrated candidate ready for QA
+T09,Testing,M3,5,26.0,"Student B 2.6, Student D 2.6",Candidate test report and regression disposition
+T10,Operational documentation,M3,4,12,Student A 3,"Runbook, ownership and handover materials"
+T11,Closure and contingency review,T09 T10,2,6,Student C 3,"Evidence inventory, open risks and closure note"
+M4,Closure readiness,T11,0,0,Checkpoint,Handover package ready for acceptance review
